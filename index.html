@@ -63,6 +63,10 @@
         <ul><li>Fine-tuning a pretrained gene model to predict protein levels from RNA data</li><li>Writing reproducible training scripts, and testing models against simpler baselines</li></ul>
         <p class="sub">Python, LoRA, transformer models</p>
       </div>
+      <figure class="genes">
+        <svg id="genes" role="img" aria-label="Heatmap of 25 mouse samples by 10 genes. Nine of the ten genes mostly push the prediction up in kidney samples and pull it down in muscle and liver samples."></svg>
+        <figcaption>What the model relies on to predict one protein, TPM2. Each column is a gene and each row a mouse sample. White pushes the prediction up, blue pulls it down.</figcaption>
+      </figure>
     </li>
     <li>
       <p class="when">May to Aug 2026</p>
@@ -207,6 +211,18 @@
       <div><p>Through Business &amp; Software at Berkeley, I'm project manager of a nine-person team working with Kalshi. We compare its prices with sportsbook odds on the same football games. I designed how the costs are compared.</p>
       <dl class="facts"><dt>Data</dt><dd>10.4 million trades, matched to more than 800 games</dd><dt>Status</dt><dd>Research paper in progress</dd></dl></div></div>
     <ol class="pipe"><li><b>Collect</b>Kalshi prices and sportsbook odds</li><li><b>Match</b>Same game, same team, same moment</li><li><b>Remove the margin</b>Estimate each bet's fair price</li><li><b>Compare</b>Expected cost of a $10 bet</li></ol>
+    <figure class="cost">
+      <figcaption>
+        <h4>Kalshi costs less than FanDuel and DraftKings on strong favorites</h4>
+        <p>That holds once a team has at least a 65% chance of winning. On most other bets it costs about the same or more, and Pinnacle often beats the other three.</p>
+        <ul class="lines"><li><svg width="28" height="10" aria-hidden="true"><path class="s0" d="M0 5H28"/></svg>Kalshi</li><li><svg width="28" height="10" aria-hidden="true"><path class="s1" d="M0 5H28"/></svg>FanDuel</li><li><svg width="28" height="10" aria-hidden="true"><path class="s2" d="M0 5H28"/></svg>DraftKings</li><li><svg width="28" height="10" aria-hidden="true"><path class="s3" d="M0 5H28"/></svg>Pinnacle</li></ul>
+        <p class="sub">Median cost of a $10 bet, from 362 NFL games in the 2025 and 2026 seasons. Measured against Kalshi's own midpoint price, one of the baselines in the study.</p>
+      </figcaption>
+      <div>
+        <svg id="cost" tabindex="0" role="img" aria-label="Line chart of the median cost of a $10 bet by a team's chance of winning, for Kalshi, FanDuel, DraftKings and Pinnacle. The same numbers are in the table below."></svg>
+        <details class="how"><summary>Show the numbers</summary><table><thead><tr><th scope="col">Chance</th><th scope="col">Kalshi</th><th scope="col">FanDuel</th><th scope="col">DraftKings</th><th scope="col">Pinnacle</th></tr></thead><tbody><tr><th scope="row">5–10%</th><td>$1.09</td><td>$1.25</td><td>$1.45</td><td>$1.59</td></tr><tr><th scope="row">10–15%</th><td>$0.93</td><td>$0.70</td><td>$0.63</td><td>$0.93</td></tr><tr><th scope="row">15–20%</th><td>$0.79</td><td>$0.55</td><td>$0.86</td><td>$1.11</td></tr><tr><th scope="row">20–25%</th><td>$0.71</td><td>$0.42</td><td>$0.57</td><td>$0.71</td></tr><tr><th scope="row">25–30%</th><td>$0.65</td><td>$0.47</td><td>$0.52</td><td>$0.41</td></tr><tr><th scope="row">30–35%</th><td>$0.59</td><td>$0.58</td><td>$0.63</td><td>$0.45</td></tr><tr><th scope="row">35–40%</th><td>$0.54</td><td>$0.53</td><td>$0.57</td><td>$0.32</td></tr><tr><th scope="row">40–45%</th><td>$0.49</td><td>$0.46</td><td>$0.48</td><td>$0.27</td></tr><tr><th scope="row">45–50%</th><td>$0.46</td><td>$0.39</td><td>$0.45</td><td>$0.29</td></tr><tr><th scope="row">50–55%</th><td>$0.41</td><td>$0.38</td><td>$0.38</td><td>$0.23</td></tr><tr><th scope="row">55–60%</th><td>$0.37</td><td>$0.35</td><td>$0.37</td><td>$0.26</td></tr><tr><th scope="row">60–65%</th><td>$0.33</td><td>$0.31</td><td>$0.31</td><td>$0.24</td></tr><tr><th scope="row">65–70%</th><td>$0.29</td><td>$0.32</td><td>$0.30</td><td>$0.21</td></tr><tr><th scope="row">70–75%</th><td>$0.25</td><td>$0.36</td><td>$0.36</td><td>$0.26</td></tr><tr><th scope="row">75–80%</th><td>$0.22</td><td>$0.38</td><td>$0.36</td><td>$0.21</td></tr><tr><th scope="row">80–85%</th><td>$0.18</td><td>$0.35</td><td>$0.29</td><td>$0.16</td></tr><tr><th scope="row">85–90%</th><td>$0.14</td><td>$0.34</td><td>$0.38</td><td>$0.24</td></tr><tr><th scope="row">90–95%</th><td>$0.12</td><td>$0.29</td><td>$0.28</td><td>$0.24</td></tr></tbody></table></details>
+      </div>
+    </figure>
     <details class="how"><summary>How it was built</summary><dl>
       <dt>Problem</dt><dd>Sportsbooks build their cut into the odds and Kalshi charges fees, so the prices can't be compared directly.</dd>
       <dt>My part</dt><dd>I wrote the scope and timeline, and chose to report several baselines side by side. Measured only against its own price, Kalshi would always look free.</dd>

@@ -2,6 +2,7 @@ import { initHero } from './hero.js';
 import { initPlan } from './plan.js';
 import { initDining, initReader, initFilter } from './work.js';
 import { initMap } from './map.js';
+import { initCost, initGenes } from './charts.js';
 import { initActivity } from './activity.js';
 
 const $ = (s) => document.querySelector(s);
@@ -18,6 +19,8 @@ start('filter', () => initFilter($('#filter'), $('#filter-status')));
 start('hero', () => initHero($('#field'), calm));
 start('plan', () => initPlan($('#plan'), calm));
 start('map', () => initMap($('#map'), $('#map-status')));
+start('cost', () => initCost($('.cost')));
+start('genes', () => initGenes($('#genes')));
 start('activity', () => initActivity($('#activity')));
 
 let width = innerWidth;
