@@ -1,2 +1,2 @@
-Original code for my personal portfolio website :) - updated version hosted on anikabhutani.vercel.app
+Original code for my personal portfolio website :)
 **This version:** Static HTML site
