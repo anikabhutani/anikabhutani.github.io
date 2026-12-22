@@ -1,6 +1,6 @@
 import { initHero } from './hero.js';
 import { initPlan } from './plan.js';
-import { initDining, initReader, initFilter } from './work.js';
+import { initDining, initReader, initWard, initFilter } from './work.js';
 import { initMap } from './map.js';
 import { initCost, initGenes } from './charts.js';
 import { initActivity } from './activity.js';
@@ -15,6 +15,7 @@ async function start(name, init) {
 }
 start('dining', () => initDining($('#dining')));
 start('reader', () => initReader($('#lexia .reader')));
+start('ward', () => initWard($('.ward')));
 start('filter', () => initFilter($('#filter'), $('#filter-status')));
 start('hero', () => initHero($('#field'), calm));
 start('plan', () => initPlan($('#plan'), calm));
