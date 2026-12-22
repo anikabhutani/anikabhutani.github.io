@@ -1,0 +1,35 @@
+name: Refresh GitHub activity
+
+# Puts a fresh activity.json on its own branch, so master's history stays clean.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: activity
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch activity
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          node scripts/fetch-activity.mjs "$RUNNER_TEMP/out/activity.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Update the activity-data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan activity-data
+          git rm -rfq .
+          cp "$RUNNER_TEMP/out/activity.json" .
+          git add activity.json
+          git commit -qm "Refresh GitHub activity"
+          git push --force origin activity-data
