@@ -120,6 +120,32 @@ figcaption{color:var(--mute);font-size:15px;margin-top:14px}
 .pipe li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .pipe li:last-child::before{background:var(--blue);border-color:var(--blue)}
 .pipe b{display:block;font-weight:600;color:var(--ink)}
+.cost{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px var(--gap);margin:clamp(56px,6vw,90px) 0 28px}
+.cost figcaption{margin:0;color:var(--ink);font-size:inherit}
+.cost h4{font:600 clamp(24px,2vw,32px)/1.14 var(--display);letter-spacing:-.025em;text-wrap:balance;margin:0}
+.cost figcaption p{margin-top:16px}
+.cost .sub{font-size:15px}
+.lines{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 28px;margin-top:22px;font-size:16px}
+.lines svg{display:inline-block;margin-right:9px;vertical-align:middle}
+#cost{display:block;width:100%;height:clamp(300px,30vw,440px);touch-action:pan-y;cursor:crosshair}
+#cost:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+#cost text{font:14px var(--body);fill:var(--mute)}
+#cost .band{fill:var(--stone)}
+#cost .grid{stroke:var(--line)}
+#cost .base,.cursor line{stroke:var(--ink)}
+.cost path{fill:none;stroke-width:2;stroke-linejoin:round}
+.cost path.s0{stroke:var(--blue);stroke-width:3.5}
+.cost path.s1{stroke:var(--ink)}
+.cost path.s2{stroke:var(--ink);stroke-dasharray:2 4}
+.cost path.s3{stroke:#8c8f98}
+.cursor[hidden]{display:none}
+.cursor circle{stroke:var(--paper);stroke-width:2;fill:var(--ink)}
+.cursor .s0{fill:var(--blue)}
+.cursor .s3{fill:#8c8f98}
+.cost table{width:100%;max-width:620px;margin-top:14px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.cost th,.cost td{text-align:right;font-weight:400;padding:6px 0;border-bottom:1px solid var(--line)}
+.cost th:first-child{text-align:left}
+.cost thead th{color:var(--mute)}
 .rows{padding:0 var(--gutter) clamp(60px,8vw,120px)}
 .rows article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 9.5em;gap:8px 32px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}
 .rows h3{font-size:clamp(23px,2vw,30px)}
@@ -143,6 +169,10 @@ figcaption{color:var(--mute);font-size:15px;margin-top:14px}
 .timeline .sub{margin-top:6px;font-size:16px}
 .metric{color:#a9adb8;font-size:16px}
 .metric b{display:block;color:#fff;font:600 clamp(32px,3vw,46px)/34px var(--display);letter-spacing:-.04em;margin-bottom:8px;white-space:nowrap}
+
+.genes svg{display:block;width:100%;height:auto}
+.genes text{font:13px var(--body);fill:#a9adb8}
+.genes figcaption{color:#a9adb8}
 
 /* Tools */
 #tools{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:40px}
@@ -192,6 +222,10 @@ select{font:inherit;color:var(--ink);background:#fff;border:1px solid #a5a7a3;bo
 .sha{font:14px/1.8 var(--mono);text-align:right}
 .updated{font-size:15px}
 .tip{position:fixed;z-index:25;transform:translate(-50%,-100%);background:var(--ink);color:#fff;padding:6px 11px;font-size:14px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.tip.list{padding:10px 13px}
+.tip b{font-weight:600}
+.tip span{display:flex;justify-content:space-between;gap:22px}
+.tip em{font-style:normal;font-variant-numeric:tabular-nums}
 
 #chart text[data-m]{cursor:pointer;text-decoration:underline;text-decoration-color:#a5a7a3;text-underline-offset:3px}
 #chart text[data-m]:hover{fill:var(--ink)}
@@ -219,11 +253,12 @@ footer a{padding:9px 0}
   h1{font-size:23.5vw;margin-top:64px}
   .intro{grid-template-columns:1fr;gap:8px;margin-top:auto;padding-block:18px 16px;background:var(--paper)}
   .hint{justify-self:start;text-align:left;padding:0}
-  .pair,#about,#dining,#theater,#lexia,#clinical,#tools,.feed{grid-template-columns:minmax(0,1fr)}
+  .pair,#about,#dining,#theater,#lexia,#clinical,#tools,.feed,.cost{grid-template-columns:minmax(0,1fr)}
   #about picture{width:min(70%,300px)}
   .timeline>li{grid-template-columns:minmax(0,1fr);padding-left:32px;--rail:0px}
   .timeline .when{font-size:16px}
   .metric{order:1;margin-top:18px}
+  .genes{order:1;margin-top:26px;max-width:340px}
   #clinical{padding:0;gap:0}
   #clinical>div{padding:36px var(--gutter) 48px}
   .pipe{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:7px}
