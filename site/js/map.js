@@ -6,7 +6,7 @@ const WORK = {
   'PharmaACE': ['Python', 'scikit-learn', 'Pandas'], 'Stanford': ['Python', 'R', 'SQL', 'Java'],
   'Berkeley Dining': ['React', 'D3'], 'Kinkade Theater': ['Python', 'SciPy'],
   'Lexia': ['React', 'TypeScript', 'FastAPI', 'Python'], 'Smart Clinical': ['Python', 'scikit-learn', 'Pandas', 'FastAPI'],
-  'Kalshi study': ['Python', 'FastAPI', 'React', 'TypeScript'], 'Outreach Agent': ['Python'],
+  'Kalshi study': ['Python', 'FastAPI', 'React', 'TypeScript'],
   'Energy Equity': ['Python', 'Pandas', 'scikit-learn'], 'Justice Junction': ['Java'],
 };
 const names = Object.keys(WORK), ROW = 44;
