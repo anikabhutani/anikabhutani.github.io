@@ -33,7 +33,7 @@ if (!calm.matches) {
   const grow = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.remove('wait'); grow.unobserve(e.target); }
   }, { threshold: 0.3 });
-  for (const el of document.querySelectorAll('.halls, .roles')) {
+  for (const el of document.querySelectorAll('.halls')) {
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); grow.observe(el); }
   }
 }
@@ -54,4 +54,4 @@ function markHere(id) {
 const here = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) markHere(e.target.id);
 }, { rootMargin: '-45% 0px -50%' });
-for (const id of ['hero', 'about', 'work', 'experience', 'activity', 'contact']) here.observe(document.getElementById(id));
+for (const id of ['hero', 'about', 'experience', 'projects', 'activity', 'contact']) here.observe(document.getElementById(id));

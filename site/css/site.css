@@ -70,24 +70,24 @@ h1{font:600 clamp(68px,12.4vw,208px)/.84 var(--display);letter-spacing:-.055em;m
 .intro{display:grid;grid-template-columns:minmax(0,33ch) 1fr;gap:32px;align-items:end;padding:28px var(--gutter) 34px;font-size:clamp(17px,1.35vw,20px);line-height:1.42}
 .intro p{background:var(--paper)}
 .intro a{pointer-events:auto}
+.intro .bio{font-size:clamp(20px,1.7vw,27px);line-height:1.32;max-width:26ch}
 .intro .links{font-size:16px;margin-top:8px}
 .hint{justify-self:end;text-align:right;color:var(--mute);font-size:15px;padding:6px 10px;max-width:36ch}
 
 /* About */
-#about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-#about img{width:100%;height:100%;object-fit:cover;max-height:860px}
-#about>div{align-self:end;padding:clamp(48px,7vw,120px) var(--gutter) clamp(48px,6vw,90px) clamp(24px,6vw,110px)}
-#about p{max-width:56ch;margin-top:20px}
+#about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:center}
+#about img{width:100%;height:auto}
+#about p{max-width:58ch;margin-top:20px}
 #about .lead{font-size:clamp(22px,2vw,31px);line-height:1.3;margin-top:28px;max-width:32ch}
 
-/* Work */
+/* Projects */
 .workhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;padding-bottom:clamp(40px,5vw,72px)}
 #filter-status{height:0;font-size:15px;color:var(--mute);line-height:32px}
 #dining{background:var(--blue);color:#fff;padding:clamp(48px,6vw,96px) var(--gutter);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px);align-items:center}
 #dining dt,#dining .tabs button{color:#d5dbff}
 #dining .tabs button:hover,#dining .tabs button[aria-pressed=true]{color:#fff}
 #dining .tabs button[aria-pressed=true]{border-color:#fff}
-#dining :focus-visible,#experience :focus-visible{outline-color:#fff}
+#dining :focus-visible{outline-color:#fff}
 .hall{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:22px}
 .hall b{font-weight:500;font-size:18px}
 .value{font-variant-numeric:tabular-nums}
@@ -128,23 +128,21 @@ figcaption{color:var(--mute);font-size:15px;margin-top:14px}
 
 /* Experience */
 #experience{background:var(--ink);color:#fff}
-#experience .sub,.when,.years{color:#a9adb8}
-#experience .pair .sub{align-self:end}
-.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px;margin-top:56px;padding-bottom:8px;border-bottom:1px solid #3a3e49}
-.roles details{border-bottom:1px solid #2a2d36}
-.roles summary{position:relative;height:66px;list-style:none}
-.roles summary::-webkit-details-marker{display:none}
-.roles i{position:absolute;top:14px;height:38px;left:calc(var(--from)/36*100%);width:calc((var(--to) - var(--from))/36*100%);background:#4b5060;transform-origin:left;transition:background-color .2s,transform .7s var(--ease)}
-.roles summary:hover i{background:#7a8194}
-.roles [open] i{background:#fff}
-.wait i{transform:scaleX(0)}
-.roles summary span{position:absolute;top:20px;right:calc((36 - var(--from))/36*100% + 14px);white-space:nowrap;font-weight:500}
-.roles .early summary span{right:auto;left:calc(var(--to)/36*100% + 14px)}
-.role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px 60px;padding:30px 0 46px}
-.role div h3{font:500 20px/1.4 var(--body);letter-spacing:0}
-.role .when{margin-bottom:16px}
-.role li{padding-bottom:12px;max-width:66ch}
-.big{font:600 clamp(48px,5.6vw,92px)/.9 var(--display);letter-spacing:-.05em;margin-bottom:12px}
+#experience .sub,.when{color:#a9adb8}
+.timeline{margin-top:clamp(44px,5vw,76px)}
+.timeline>li{--rail:clamp(150px,17vw,270px);position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) minmax(0,16em);gap:0 40px;padding-bottom:clamp(48px,5vw,76px)}
+.timeline>li:last-child{padding-bottom:0}
+.timeline>li::before{content:"";position:absolute;top:10px;bottom:-10px;left:calc(var(--rail) + 6px);width:2px;background:#3a3e49}
+.timeline>li:last-child::before{bottom:0}
+.timeline>li::after{content:"";position:absolute;top:10px;left:var(--rail);width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid #fff}
+.timeline>.now::after{background:#fff}
+.timeline .when{font-size:18px;line-height:34px}
+.timeline h3{font-size:clamp(27px,2.5vw,38px);line-height:34px}
+.timeline .title{font-size:19px;margin:6px 0 16px}
+.timeline li li{padding-bottom:10px;max-width:62ch}
+.timeline .sub{margin-top:6px;font-size:16px}
+.metric{color:#a9adb8;font-size:16px}
+.metric b{display:block;color:#fff;font:600 clamp(32px,3vw,46px)/34px var(--display);letter-spacing:-.04em;margin-bottom:8px;white-space:nowrap}
 
 /* Tools */
 #tools{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:40px}
@@ -195,6 +193,16 @@ select{font:inherit;color:var(--ink);background:#fff;border:1px solid #a5a7a3;bo
 .updated{font-size:15px}
 .tip{position:fixed;z-index:25;transform:translate(-50%,-100%);background:var(--ink);color:#fff;padding:6px 11px;font-size:14px;border-radius:4px;pointer-events:none;white-space:nowrap}
 
+#chart text[data-m]{cursor:pointer;text-decoration:underline;text-decoration-color:#a5a7a3;text-underline-offset:3px}
+#chart text[data-m]:hover{fill:var(--ink)}
+#chart .rule{stroke:var(--line)}
+#chart .col{fill:transparent}
+#chart .col:hover{fill:#f1f1ec;stroke:none}
+#chart .col.on{fill:var(--stone)}
+#chart .commit{fill:var(--blue);fill-opacity:.72;pointer-events:none;transition:opacity .2s}
+#chart.zoom{animation:zoom .3s var(--ease)}
+@keyframes zoom{from{opacity:0;transform:scaleX(.82)}}
+
 /* Contact */
 #contact{padding-bottom:36px}
 #contact h2{font-size:clamp(28px,3vw,46px);letter-spacing:-.03em}
@@ -211,9 +219,11 @@ footer a{padding:9px 0}
   h1{font-size:23.5vw;margin-top:64px}
   .intro{grid-template-columns:1fr;gap:8px;margin-top:auto;padding-block:18px 16px;background:var(--paper)}
   .hint{justify-self:start;text-align:left;padding:0}
-  .pair,#about,#dining,#theater,#lexia,#clinical,.role,#tools,.feed{grid-template-columns:minmax(0,1fr)}
-  #about>div{padding-inline:var(--gutter)}
-  #about img{max-height:none}
+  .pair,#about,#dining,#theater,#lexia,#clinical,#tools,.feed{grid-template-columns:minmax(0,1fr)}
+  #about picture{width:min(70%,300px)}
+  .timeline>li{grid-template-columns:minmax(0,1fr);padding-left:32px;--rail:0px}
+  .timeline .when{font-size:16px}
+  .metric{order:1;margin-top:18px}
   #clinical{padding:0;gap:0}
   #clinical>div{padding:36px var(--gutter) 48px}
   .pipe{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:7px}
@@ -232,5 +242,5 @@ footer a{padding:9px 0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
 }
