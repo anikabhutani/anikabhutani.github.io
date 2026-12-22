@@ -41,17 +41,20 @@ for (const week of contributionCalendar.weeks) {
 const repos = commitContributionsByRepository.map((r) => r.repository)
   .filter((r) => !r.isPrivate && !EXCLUDE.has(r.nameWithOwner)).map((r) => r.nameWithOwner);
 const commits = [];
+// GitHub returns UTC. This formats as "2026-12-05 21:40" in Berkeley time.
+const berkeley = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles', dateStyle: 'short', timeStyle: 'short' });
 for (const repo of repos) {
   for (let page = 1; page <= 5; page++) {
     const batch = await github(`/repos/${repo}/commits?author=${USER}&since=${from.toISOString()}&per_page=100&page=${page}`);
     for (const c of batch) {
-      commits.push({ date: c.commit.author.date.slice(0, 10), repo, sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0].slice(0, 120) });
+      const [date, time] = berkeley.format(new Date(c.commit.author.date)).split(' ');
+      commits.push({ date, time, repo, sha: c.sha.slice(0, 7), message: c.commit.message.split('\n')[0].slice(0, 120) });
     }
     if (batch.length < 100) break;
   }
 }
 if (!commits.length) throw new Error('No commits came back, so keeping the last good copy');
-commits.sort((a, b) => b.date.localeCompare(a.date));
+commits.sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`));
 
 await writeFile(out, JSON.stringify({ to: to.toISOString().slice(0, 10), days, commits }));
 console.log(`${commits.length} commits from ${repos.length} repositories`);

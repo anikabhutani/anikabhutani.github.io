@@ -23,7 +23,7 @@
 <a class="skip" href="#about">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <a href="#hero" aria-label="AB, back to top">AB</a>
-  <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#activity" class="wide">Activity</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#activity" class="wide">Activity</a><a href="#contact">Contact</a>
 </nav>
 
 <main>
@@ -32,29 +32,93 @@
   <h1>Anika<br>Bhutani</h1>
   <div class="intro">
     <div>
-      <p>I've trained a model to write better SQL, simulated sound in a theater, and charted a month of dining hall menus. I study EECS at UC Berkeley, class of 2028.</p>
+      <p class="bio">EECS at UC Berkeley. Currently building at NASA and Kalshi.</p>
       <p class="links"><a href="https://github.com/anikabhutani">GitHub</a><a href="https://linkedin.com/in/anika-bhutani/">LinkedIn</a><a href="mailto:abhutani@berkeley.edu">Email</a></p>
     </div>
-    <p class="hint">Press anywhere in the room to make a sound. It's a flat version of my Kinkade Theater model.</p>
+    <p class="hint">Press anywhere in the room to make a sound. This mimics my <a href="https://github.com/anikabhutani/acousticdiffusionmodeling">theater acoustics model</a>.</p>
   </div>
 </header>
 
-<section id="about">
+<section id="about" class="pad">
   <picture>
-    <source type="image/webp" srcset="site/img/anika-640.webp 640w, site/img/anika-960.webp 960w" sizes="(max-width: 820px) 100vw, 42vw">
+    <source type="image/webp" srcset="site/img/anika-640.webp 640w, site/img/anika-960.webp 960w" sizes="(max-width: 820px) 70vw, 380px">
     <img src="site/img/anika-960.jpg" width="960" height="1200" alt="Anika Bhutani, arms crossed, in front of a columned building">
   </picture>
   <div>
     <h2>About</h2>
     <p class="lead">I like getting into the systems behind a product and making them faster and more dependable.</p>
-    <p>I'm a third-year Electrical Engineering and Computer Sciences student at UC Berkeley. My coursework includes algorithms, computer architecture, machine learning, probability, and signals and systems. Right now I'm a machine learning intern at NASA Ames, working on space biology data.</p>
-    <p>On campus I'm a project manager at Business &amp; Software at Berkeley and a data developer at The Daily Californian. I was a speech and debate captain, and I like to dance and play cards.</p>
+    <p>I'm a third-year Electrical Engineering and Computer Sciences student at UC Berkeley, class of 2028. My coursework includes algorithms, computer architecture, machine learning, probability, and signals and systems. Right now I'm a machine learning intern at NASA Ames Research Center.</p>
+    <p>On campus I'm a project manager at Business &amp; Software at Berkeley and a data developer at The Daily Californian. I enjoy chess and current events.</p>
   </div>
 </section>
 
-<section id="work" aria-labelledby="work-title">
+<section id="experience" class="pad">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li class="now">
+      <p class="when">Sep 2026 to present</p>
+      <div>
+        <h3>NASA Ames Research Center</h3>
+        <p class="title">Machine Learning Intern</p>
+        <ul><li>Fine-tuning a pretrained gene model to predict protein levels from RNA data</li><li>Writing reproducible training scripts, and testing models against simpler baselines</li></ul>
+        <p class="sub">Python, LoRA, transformer models</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">May to Aug 2026</p>
+      <div>
+        <h3>TARS AI</h3>
+        <p class="title">Software Engineering Intern</p>
+        <ul><li>Built and deployed a simulator that tests how autonomous vehicle depots cope with problems such as congestion or a power outage</li><li>Automated its setup, so engineers stopped avoiding resets and tested more</li><li>Built a search tool that finds similar past congestion events by meaning, not keywords</li></ul>
+        <p class="sub">Go, React, TypeScript, Python, PostgreSQL with pgvector</p>
+      </div>
+      <p class="metric"><b>10 min to 15 s</b>Time to set up the depot simulator</p>
+    </li>
+    <li>
+      <p class="when">Jan to May 2026</p>
+      <div>
+        <h3>Outsampler</h3>
+        <p class="title">AI/ML Engineer Intern</p>
+        <ul><li>Fine-tuned a small language model to turn plain English questions into SQL, using reinforcement learning on 200 examples</li><li>The hard part was scoring. Two queries can look completely different and return the same result, so word-for-word matching marked correct answers wrong</li><li>For the final evaluation, compared the tables and columns each query used, then compared its output with the reference query</li><li>Tracked failures by stage: choosing tables, choosing columns, grounding, then writing the SQL</li></ul>
+        <p class="sub">Python, PyTorch, Hugging Face, SQLite, Google Cloud</p>
+      </div>
+      <p class="metric"><b>47% to 81%</b>Accuracy before and after fine-tuning</p>
+    </li>
+    <li>
+      <p class="when">Feb to May 2026</p>
+      <div>
+        <h3>Luel AI</h3>
+        <p class="title">Software Developer Consultant, contract</p>
+        <ul><li>Built an e-signature product: upload a document, sign it, get the final copy</li><li>Built document ingestion that remembers where each field sits, so labelers mark it once</li><li>Compared perceptual hashing with a CNN for spotting duplicate submissions</li></ul>
+        <p class="sub">TypeScript, Next.js</p>
+      </div>
+      <p class="metric"><b>10x less</b>Labeling time per document</p>
+    </li>
+    <li>
+      <p class="when">Jun to Aug 2025</p>
+      <div>
+        <h3>PharmaACE</h3>
+        <p class="title">Data Science Intern</p>
+        <ul><li>Built a cancer risk model with Random Forests</li><li>Modeled physician referrals as a network from patient-level data</li></ul>
+        <p class="sub">Python, scikit-learn, Pandas</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">May to Oct 2024</p>
+      <div>
+        <h3>Stanford University</h3>
+        <p class="title">Data Science Research Intern</p>
+        <ul><li>Replaced a fully manual image process with Java macros</li><li>Built Python, R and SQL pipelines that turn raw gene expression exports into tables ready for analysis</li></ul>
+        <p class="sub">Python, R, SQL, Java</p>
+      </div>
+      <p class="metric"><b>83% less</b>Processing time per microscopy image</p>
+    </li>
+  </ol>
+</section>
+
+<section id="projects" aria-labelledby="projects-title">
   <div class="workhead pad">
-    <h2 id="work-title">Selected work</h2>
+    <h2 id="projects-title">Projects</h2>
     <div>
       <div class="tabs" id="filter" role="group" aria-label="Filter projects">
         <button data-k="all" aria-pressed="true">Everything</button><button data-k="ai" aria-pressed="false">AI/ML</button><button data-k="software" aria-pressed="false">Software</button><button data-k="data" aria-pressed="false">Data science</button><button data-k="research" aria-pressed="false">Research</button>
@@ -62,30 +126,6 @@
       <p id="filter-status" role="status"></p>
     </div>
   </div>
-
-  <article id="dining" data-cat="data software">
-    <div>
-      <h3>Berkeley Dining, Decoded</h3>
-      <p>What do four dining halls actually serve? A month of menus, charted for The Daily Californian.</p>
-      <dl class="facts"><dt>Role</dt><dd>Interactive charts</dd><dt>Data</dt><dd>9,129 menu listings, Feb 10 to Mar 10, 2026</dd><dt>Built with</dt><dd>React, D3, Gatsby</dd></dl>
-      <details class="how"><summary>How it was built</summary><dl>
-        <dt>Problem</dt><dd>Menus change daily, so it's hard to see how the halls compare over time.</dd>
-        <dt>My part</dt><dd>I built charts for the story, including a scrolling view of each hall's menu and a search for individual dishes.</dd>
-        <dt>Structure</dt><dd>D3 charts, written as React components, read the collected menus inside a Gatsby article.</dd>
-      </dl></details>
-      <p class="links"><a href="https://data.dailycal.org/article/2026-04-30-diningmenus">Read the story</a><a href="https://github.com/dailycal-projects/dailycalprojects">Code on GitHub</a></p>
-    </div>
-    <div>
-      <div class="tabs" role="group" aria-label="Measure"><button data-measure="carbon" aria-pressed="true">Carbon label</button><button data-measure="vegan" aria-pressed="false">Vegan share</button><button data-measure="dishes" aria-pressed="false">Different dishes</button></div>
-      <div class="halls">
-        <div class="hall"><b>Crossroads</b><span class="value">86% low carbon</span><div class="stack"><i style="width:86.4%"></i><i style="width:11.2%"></i><i style="width:2.4%"></i></div></div>
-        <div class="hall"><b>Café 3</b><span class="value">81% low carbon</span><div class="stack"><i style="width:80.9%"></i><i style="width:16.8%"></i><i style="width:2.3%"></i></div></div>
-        <div class="hall"><b>Foothill</b><span class="value">80% low carbon</span><div class="stack"><i style="width:79.8%"></i><i style="width:15.7%"></i><i style="width:4.5%"></i></div></div>
-        <div class="hall"><b>Clark Kerr</b><span class="value">78% low carbon</span><div class="stack"><i style="width:78.1%"></i><i style="width:19%"></i><i style="width:2.9%"></i></div></div>
-      </div>
-      <p class="key"><span class="swatches"><span><i></i>Low</span><span><i></i>Medium</span><span><i></i>High</span></span><span class="key-note">Share of menu listings</span></p>
-    </div>
-  </article>
 
   <article id="theater" data-cat="data research">
     <figure><canvas id="plan" role="img" aria-label="Theater floor plan with a sound source on stage and diffusers along the walls"></canvas><figcaption>Diffuser positions from the search, seen from above. Some sit directly over others.</figcaption></figure>
@@ -122,6 +162,30 @@
     </div>
   </article>
 
+  <article id="dining" data-cat="data software">
+    <div>
+      <h3>Berkeley Dining, Decoded</h3>
+      <p>What do four dining halls actually serve? A month of menus, charted for The Daily Californian.</p>
+      <dl class="facts"><dt>Role</dt><dd>Interactive charts</dd><dt>Data</dt><dd>9,129 menu listings, Feb 10 to Mar 10, 2026</dd><dt>Built with</dt><dd>React, D3, Gatsby</dd></dl>
+      <details class="how"><summary>How it was built</summary><dl>
+        <dt>Problem</dt><dd>Menus change daily, so it's hard to see how the halls compare over time.</dd>
+        <dt>My part</dt><dd>I built charts for the story, including a scrolling view of each hall's menu and a search for individual dishes.</dd>
+        <dt>Structure</dt><dd>D3 charts, written as React components, read the collected menus inside a Gatsby article.</dd>
+      </dl></details>
+      <p class="links"><a href="https://data.dailycal.org/article/2026-04-30-diningmenus">Read the story</a><a href="https://github.com/dailycal-projects/dailycalprojects">Code on GitHub</a></p>
+    </div>
+    <div>
+      <div class="tabs" role="group" aria-label="Measure"><button data-measure="carbon" aria-pressed="true">Carbon label</button><button data-measure="vegan" aria-pressed="false">Vegan share</button><button data-measure="dishes" aria-pressed="false">Different dishes</button></div>
+      <div class="halls">
+        <div class="hall"><b>Crossroads</b><span class="value">86% low carbon</span><div class="stack"><i style="width:86.4%"></i><i style="width:11.2%"></i><i style="width:2.4%"></i></div></div>
+        <div class="hall"><b>Café 3</b><span class="value">81% low carbon</span><div class="stack"><i style="width:80.9%"></i><i style="width:16.8%"></i><i style="width:2.3%"></i></div></div>
+        <div class="hall"><b>Foothill</b><span class="value">80% low carbon</span><div class="stack"><i style="width:79.8%"></i><i style="width:15.7%"></i><i style="width:4.5%"></i></div></div>
+        <div class="hall"><b>Clark Kerr</b><span class="value">78% low carbon</span><div class="stack"><i style="width:78.1%"></i><i style="width:19%"></i><i style="width:2.9%"></i></div></div>
+      </div>
+      <p class="key"><span class="swatches"><span><i></i>Low</span><span><i></i>Medium</span><span><i></i>High</span></span><span class="key-note">Share of menu listings</span></p>
+    </div>
+  </article>
+
   <article id="clinical" data-cat="ai data software">
     <img src="site/img/smart-clinical.webp" width="1400" height="903" loading="lazy" alt="Smart Clinical results: a table of patients with risk level and whether oxygen and staff were allocated">
     <div>
@@ -155,32 +219,6 @@
     <article data-cat="ai software"><h3>Outreach Agent</h3><p>Finds contacts, checks for duplicates, drafts an email with Gemini, sends it through Gmail and logs it to Sheets. A person checks each contact first. The reply rate rose to 14%, and three projects were signed.</p><a href="https://github.com/anikabhutani/outreach-agent" aria-label="Code for Outreach Agent">Code</a></article>
     <article data-cat="data"><h3>Energy Equity Model</h3><p>Estimates solar potential by country from irradiance, cost, population density and rural electricity access.</p><a href="https://github.com/anikabhutani/energyequity" aria-label="Code for Energy Equity Model">Code</a></article>
     <article data-cat="software"><h3>Justice Junction</h3><p>An app for civic and social-issue news, built in 24 hours at the Western Digital Hackathon. I wrote the Java backend.</p><span>2nd of 600 teams</span></article>
-  </div>
-</section>
-
-<section id="experience" class="pad">
-  <div class="pair"><h2>Experience</h2><p class="sub">Bars show when each role ran. Open one to see what I did.</p></div>
-  <div class="years" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span></div>
-  <!-- --from and --to count months from January 2024, on a 36-month axis -->
-  <div class="roles">
-    <details name="role" style="--from:32;--to:36"><summary><i></i><span>NASA Ames Research Center</span></summary>
-      <div class="role"><h3>Machine Learning Intern</h3><div><p class="when">Sep 2026 to present</p>
-      <ul><li>Fine-tuning a pretrained gene model to predict protein levels from RNA data</li><li>Writing reproducible training scripts, and testing models against simpler baselines</li></ul><p class="sub">Python, LoRA, transformer models</p></div></div></details>
-    <details name="role" style="--from:28;--to:32" open><summary><i></i><span>TARS AI</span></summary>
-      <div class="role"><div><p class="big">10 min to 15 s</p><p class="sub">Time to set up the depot simulator</p></div><div><h3>Software Engineering Intern</h3><p class="when">May to Aug 2026</p>
-      <ul><li>Built and deployed a simulator that tests how autonomous vehicle depots cope with problems such as congestion or a power outage</li><li>Automated its setup, so engineers stopped avoiding resets and tested more</li><li>Built a search tool that finds similar past congestion events by meaning, not keywords</li></ul><p class="sub">Go, React, TypeScript, Python, PostgreSQL with pgvector</p></div></div></details>
-    <details name="role" style="--from:24;--to:29"><summary><i></i><span>Outsampler</span></summary>
-      <div class="role"><div><p class="big">47% to 81%</p><p class="sub">Accuracy before and after fine-tuning</p></div><div><h3>AI/ML Engineer Intern</h3><p class="when">Jan to May 2026</p>
-      <ul><li>Fine-tuned a small language model to turn plain English questions into SQL, using reinforcement learning on 200 examples</li><li>The hard part was scoring. Two queries can look completely different and return the same result, so word-for-word matching marked correct answers wrong</li><li>For the final evaluation, compared the tables and columns each query used, then compared its output with the reference query</li><li>Tracked failures by stage: choosing tables, choosing columns, grounding, then writing the SQL</li></ul><p class="sub">Python, PyTorch, Hugging Face, SQLite, Google Cloud</p></div></div></details>
-    <details name="role" style="--from:25;--to:29"><summary><i></i><span>Luel AI</span></summary>
-      <div class="role"><div><p class="big">10x less</p><p class="sub">Labeling time per document</p></div><div><h3>Software Developer Consultant, contract</h3><p class="when">Feb to May 2026</p>
-      <ul><li>Built an e-signature product: upload a document, sign it, get the final copy</li><li>Built document ingestion that remembers where each field sits, so labelers mark it once</li><li>Compared perceptual hashing with a CNN for spotting duplicate submissions</li></ul><p class="sub">TypeScript, Next.js</p></div></div></details>
-    <details name="role" style="--from:17;--to:20"><summary><i></i><span>PharmaACE</span></summary>
-      <div class="role"><h3>Data Science Intern</h3><div><p class="when">Jun to Aug 2025</p>
-      <ul><li>Built a cancer risk model with Random Forests</li><li>Modeled physician referrals as a network from patient-level data</li></ul><p class="sub">Python, scikit-learn, Pandas</p></div></div></details>
-    <details name="role" class="early" style="--from:4;--to:10"><summary><i></i><span>Stanford University</span></summary>
-      <div class="role"><div><p class="big">83% less</p><p class="sub">Processing time per microscopy image</p></div><div><h3>Data Science Research Intern</h3><p class="when">May to Oct 2024</p>
-      <ul><li>Replaced a fully manual image process with Java macros</li><li>Built Python, R and SQL pipelines that turn raw gene expression exports into tables ready for analysis</li></ul><p class="sub">Python, R, SQL, Java</p></div></div></details>
   </div>
 </section>
 
