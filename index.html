@@ -45,9 +45,9 @@
     <img src="site/img/anika-960.jpg" width="960" height="1200" alt="Anika Bhutani, arms crossed, in front of a columned building">
   </picture>
   <div>
-    <h2>About</h2>
+    <h2>About Me</h2>
     <p class="lead">I like getting into the systems behind a product and making them faster and more dependable.</p>
-    <p>I'm a third-year Electrical Engineering and Computer Sciences student at UC Berkeley, class of 2028. My coursework includes algorithms, computer architecture, machine learning, probability, and signals and systems. Right now I'm a machine learning intern at NASA Ames Research Center.</p>
+    <p>My name is Anika and I'm a third-year Electrical Engineering and Computer Sciences student at UC Berkeley, class of 2028. My coursework includes algorithms, computer architecture, machine learning, artificial intelligence, probability, and signals and systems. Right now I'm a machine learning intern at NASA Ames Research Center.</p>
     <p>On campus I'm a project manager at Business &amp; Software at Berkeley and a data developer at The Daily Californian. I enjoy chess and current events.</p>
   </div>
 </section>
@@ -60,20 +60,37 @@
       <div>
         <h3>NASA Ames Research Center</h3>
         <p class="title">Machine Learning Intern</p>
-        <ul><li>Fine-tuning a pretrained gene model to predict protein levels from RNA data</li><li>Writing reproducible training scripts, and testing models against simpler baselines</li></ul>
-        <p class="sub">Python, LoRA, transformer models</p>
+        <ul>
+          <li>Fine-tuning scGPT, a transformer pretrained on gene data, to predict and classify biological measures such as protein levels from RNA data</li>
+          <li>Using LoRA, which retrains a small set of added weights and leaves the large model as it is</li>
+          <li>Checking results with cross-validation against two simpler models, a small neural network and logistic regression</li>
+          <li>Building Python pipelines that clean and normalize genomics data from many studies, so they can be used together</li>
+          <li>Running repeatable GPU experiments in a shared codebase, with a team of four and data from NASA's Open Science Data Repository</li>
+        </ul>
+        <p class="sub">Python, PyTorch, scGPT, LoRA, Git</p>
       </div>
       <figure class="genes">
         <svg id="genes" role="img" aria-label="Heatmap of 25 mouse samples by 10 genes. Nine of the ten genes mostly push the prediction up in kidney samples and pull it down in muscle and liver samples."></svg>
-        <figcaption>What the model relies on to predict one protein, TPM2. Each column is a gene and each row a mouse sample. White pushes the prediction up, blue pulls it down.</figcaption>
+        <figcaption><b>Which genes drive a prediction</b>For one protein, TPM2. Columns are genes and rows are mouse samples. White pushes the prediction up, blue pulls it down.</figcaption>
       </figure>
+    </li>
+    <li class="now">
+      <p class="when">Aug 2026 to present</p>
+      <div>
+        <h3>Kalshi</h3>
+        <p class="title">Product Manager &amp; Researcher, contract</p>
+        <ul><li>Leading a nine-person team on a ten-week study of what bets cost on Kalshi and at sportsbooks</li><li>Built the Python pipelines that collect the trades and line them up with sportsbook odds from the same moment</li><li>Modeled trading costs, with confidence intervals and tests that recompute the results</li><li>Wrote the statement of work and negotiated the scope, including a clause that keeps the research impartial</li></ul>
+        <p class="sub">Python, FastAPI, REST and WebSocket APIs</p>
+        <p class="links"><a href="#kalshi">See the study</a></p>
+      </div>
+      <p class="metric"><b>10.4M trades</b>Matched to sportsbook odds across 800+ games</p>
     </li>
     <li>
       <p class="when">May to Aug 2026</p>
       <div>
         <h3>TARS AI</h3>
         <p class="title">Software Engineering Intern</p>
-        <ul><li>Built and deployed a simulator that tests how autonomous vehicle depots cope with problems such as congestion or a power outage</li><li>Automated its setup, so engineers stopped avoiding resets and tested more</li><li>Built a search tool that finds similar past congestion events by meaning, not keywords</li></ul>
+        <ul><li>Built and deployed a simulator that tests how autonomous vehicle depots cope with problems such as congestion or a power outage</li><li>Automated its setup, so engineers stopped avoiding resets and tested more</li><li>Built a search tool that finds similar past congestion events by meaning, not keywords</li><li>Set up CitrineOS, an open-source server for EV chargers, and tested its full connection handshake</li></ul>
         <p class="sub">Go, React, TypeScript, Python, PostgreSQL with pgvector</p>
       </div>
       <p class="metric"><b>10 min to 15 s</b>Time to set up the depot simulator</p>
@@ -83,8 +100,8 @@
       <div>
         <h3>Outsampler</h3>
         <p class="title">AI/ML Engineer Intern</p>
-        <ul><li>Fine-tuned a small language model to turn plain English questions into SQL, using reinforcement learning on 200 examples</li><li>The hard part was scoring. Two queries can look completely different and return the same result, so word-for-word matching marked correct answers wrong</li><li>For the final evaluation, compared the tables and columns each query used, then compared its output with the reference query</li><li>Tracked failures by stage: choosing tables, choosing columns, grounding, then writing the SQL</li></ul>
-        <p class="sub">Python, PyTorch, Hugging Face, SQLite, Google Cloud</p>
+        <ul><li>Fine-tuned a small language model to turn plain English questions into SQL, using reinforcement learning on 200 examples</li><li>The hard part was scoring. Two queries can look completely different and return the same result, so word-for-word matching marked correct answers wrong</li><li>For the final evaluation, compared the tables and columns each query used, then compared its output with the reference query</li><li>Tracked failures by stage: choosing tables, choosing columns, grounding, then writing the SQL</li><li>Built a separate pipeline that finds and summarizes SEC filings, and scores how serious they are for a stock watchlist</li></ul>
+        <p class="sub">Python, PyTorch, Qwen2.5-Coder, GRPO, LoRA, Hugging Face, SQLite, Google Cloud</p>
       </div>
       <p class="metric"><b>47% to 81%</b>Accuracy before and after fine-tuning</p>
     </li>
@@ -93,7 +110,7 @@
       <div>
         <h3>Luel AI</h3>
         <p class="title">Software Developer Consultant, contract</p>
-        <ul><li>Built an e-signature product: upload a document, sign it, get the final copy</li><li>Built document ingestion that remembers where each field sits, so labelers mark it once</li><li>Compared perceptual hashing with a CNN for spotting duplicate submissions</li></ul>
+        <ul><li>Built an e-signature product: upload a document, sign it, get the final copy</li><li>Built document ingestion that remembers where each field sits, so labelers mark it once</li><li>Reviewed the app's sign-in, permissions and infrastructure for security problems</li><li>Compared perceptual hashing with a CNN for spotting duplicate submissions</li></ul>
         <p class="sub">TypeScript, Next.js</p>
       </div>
       <p class="metric"><b>10x less</b>Labeling time per document</p>
@@ -195,7 +212,7 @@
     <div>
       <h3>Smart Clinical</h3>
       <p>When a hospital runs short of oxygen and staff, who goes first? The app predicts each patient's risk, then recommends an allocation.</p>
-      <dl class="facts"><dt>Award</dt><dd>2nd place, UC Berkeley Datathon for Social Good, Nov 2025</dd><dt>Built with</dt><dd>FastAPI, Streamlit, scikit-learn</dd><dt>Team</dt><dd>Five people</dd></dl>
+      <dl class="facts"><dt>Award</dt><dd>2nd place, UC Berkeley Datathon for Social Good, Nov 2025</dd><dt>Data</dt><dd>More than 10,000 patient vitals records</dd><dt>Built with</dt><dd>FastAPI, Streamlit, scikit-learn, DoWhy</dd><dt>Team</dt><dd>Five people</dd></dl>
       <details class="how"><summary>How it was built</summary><dl>
         <dt>Problem</dt><dd>A risk score alone doesn't tell a short-staffed hospital what to do next.</dd>
         <dt>My push</dt><dd>The team's first idea was a risk score. I argued for a tool that turns risk into an allocation of oxygen and staff.</dd>
