@@ -1,7 +1,7 @@
 const TOOLS = ['Python', 'PyTorch', 'scikit-learn', 'Pandas', 'SciPy', 'FastAPI', 'React', 'TypeScript', 'Next.js',
   'Go', 'D3', 'R', 'SQL', 'PostgreSQL', 'Java', 'Google Cloud'];
 const WORK = {
-  'NASA Ames': ['Python'], 'TARS AI': ['Go', 'React', 'TypeScript', 'Python', 'PostgreSQL'],
+  'NASA Ames': ['Python', 'PyTorch'], 'TARS AI': ['Go', 'React', 'TypeScript', 'Python', 'PostgreSQL'],
   'Outsampler': ['Python', 'PyTorch', 'SQL', 'Google Cloud'], 'Luel AI': ['TypeScript', 'Next.js'],
   'PharmaACE': ['Python', 'scikit-learn', 'Pandas'], 'Stanford': ['Python', 'R', 'SQL', 'Java'],
   'Berkeley Dining': ['React', 'D3'], 'Kinkade Theater': ['Python', 'SciPy'],

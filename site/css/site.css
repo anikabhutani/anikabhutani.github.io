@@ -165,14 +165,17 @@ figcaption{color:var(--mute);font-size:15px;margin-top:14px}
 .timeline .when{font-size:18px;line-height:34px}
 .timeline h3{font-size:clamp(27px,2.5vw,38px);line-height:34px}
 .timeline .title{font-size:19px;margin:6px 0 16px}
-.timeline li li{padding-bottom:10px;max-width:62ch}
+.timeline li li{text-wrap:pretty;padding-bottom:10px;max-width:62ch}
 .timeline .sub{margin-top:6px;font-size:16px}
 .metric{color:#a9adb8;font-size:16px}
 .metric b{display:block;color:#fff;font:600 clamp(32px,3vw,46px)/34px var(--display);letter-spacing:-.04em;margin-bottom:8px;white-space:nowrap}
 
+.genes{padding-top:7px}
 .genes svg{display:block;width:100%;height:auto}
 .genes text{font:13px var(--body);fill:#a9adb8}
 .genes figcaption{color:#a9adb8}
+.genes figcaption b{display:block;color:#fff;font-size:17px;font-weight:600;margin-bottom:4px}
+.timeline .links a{color:#fff}
 
 /* Tools */
 #tools{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:40px}
