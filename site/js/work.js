@@ -43,6 +43,36 @@ export function initReader(root) {
   root.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') show(e); });
 }
 
+/** The app's rule: oxygen goes to high-risk patients first, then medium, until it runs out. */
+export function initWard(root) {
+  const slider = root.querySelector('input'), out = root.querySelector('output');
+  const groups = [...root.querySelectorAll('.group')].map((el) => ({ n: +el.dataset.n, svg: el.querySelector('svg'), text: el.querySelector('span') }));
+  function layout() {
+    const width = root.querySelector('.group').clientWidth;
+    if (!width) return;
+    const columns = Math.min(48, Math.floor(width / 11)), pitch = width / columns;
+    for (const g of groups) {
+      g.svg.setAttribute('viewBox', `0 0 ${width} ${Math.ceil(g.n / columns) * pitch}`);
+      g.svg.innerHTML = Array.from({ length: g.n }, (_, i) => `<circle cx="${((i % columns + 0.5) * pitch).toFixed(1)}" cy="${((Math.floor(i / columns) + 0.5) * pitch).toFixed(1)}" r="${(pitch * 0.36).toFixed(1)}"/>`).join('');
+    }
+    allocate();
+  }
+  function allocate() {
+    let left = +slider.value;
+    out.textContent = left;
+    for (const g of groups.slice(0, 2)) {
+      const got = Math.min(left, g.n), without = g.n - got;
+      left -= got;
+      [...g.svg.children].forEach((dot, i) => dot.classList.toggle('on', i < got));
+      g.text.textContent = !without ? 'All get oxygen' : got ? `${got} get oxygen, ${without} go without` : 'None get oxygen';
+    }
+    slider.setAttribute('aria-valuetext', `${slider.value} units. High risk: ${groups[0].text.textContent}. Medium risk: ${groups[1].text.textContent}.`);
+  }
+  slider.addEventListener('input', allocate);
+  layout();
+  return layout;
+}
+
 export function initFilter(tabs, status) {
   const projects = [...document.querySelectorAll('[data-cat]')];
   tabs.addEventListener('click', (e) => {

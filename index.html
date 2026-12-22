@@ -208,7 +208,14 @@
   </article>
 
   <article id="clinical" data-cat="ai data software">
-    <img src="site/img/smart-clinical.webp" width="1400" height="903" loading="lazy" alt="Smart Clinical results: a table of patients with risk level and whether oxygen and staff were allocated">
+    <div class="ward">
+      <label for="oxygen">Oxygen units available <output for="oxygen">100</output></label>
+      <input id="oxygen" type="range" min="0" max="591" value="100">
+      <div class="group" data-n="277"><p><b>277</b> high risk<span></span></p><svg aria-hidden="true"></svg></div>
+      <div class="group" data-n="314"><p><b>314</b> medium risk<span></span></p><svg aria-hidden="true"></svg></div>
+      <div class="group" data-n="409"><p><b>409</b> low or normal risk<span>None assigned</span></p><svg aria-hidden="true"></svg></div>
+      <p class="note"><i></i>Gets oxygen. Each dot is one of 1,000 patients from a run of the app.</p>
+    </div>
     <div>
       <h3>Smart Clinical</h3>
       <p>When a hospital runs short of oxygen and staff, who goes first? The app predicts each patient's risk, then recommends an allocation.</p>
