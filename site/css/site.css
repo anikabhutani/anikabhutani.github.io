@@ -75,10 +75,10 @@ h1{font:600 clamp(68px,12.4vw,208px)/.84 var(--display);letter-spacing:-.055em;m
 .hint{justify-self:end;text-align:right;color:var(--mute);font-size:15px;padding:6px 10px;max-width:36ch}
 
 /* About */
-#about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:center}
+#about{display:grid;grid-template-columns:27vw minmax(0,1fr);gap:clamp(36px,5.5vw,120px);align-items:center}
 #about img{width:100%;height:auto}
-#about p{max-width:58ch;margin-top:20px}
-#about .lead{font-size:clamp(22px,2vw,31px);line-height:1.3;margin-top:28px;max-width:32ch}
+#about p{max-width:none;margin-top:20px;font-size:clamp(18px,1.45vw,29px);line-height:1.55;text-wrap:pretty}
+#about .lead{font-size:clamp(23px,2.35vw,46px);line-height:1.25;margin-top:28px;text-wrap:balance}
 
 /* Projects */
 .workhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;padding-bottom:clamp(40px,5vw,72px)}
