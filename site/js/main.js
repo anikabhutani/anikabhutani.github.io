@@ -1,6 +1,7 @@
 import { initHero } from './hero.js';
 import { initPlan } from './plan.js';
 import { initDining, initReader, initWard, initFilter } from './work.js';
+import { initTimeline } from './timeline.js';
 import { initMap } from './map.js';
 import { initCost, initGenes } from './charts.js';
 import { initActivity } from './activity.js';
@@ -22,6 +23,7 @@ start('plan', () => initPlan($('#plan'), calm));
 start('map', () => initMap($('#map'), $('#map-status')));
 start('cost', () => initCost($('.cost')));
 start('genes', () => initGenes($('#genes')));
+start('timeline', () => initTimeline($('.timeline'), calm));
 start('activity', () => initActivity($('#activity')));
 
 let width = innerWidth;
