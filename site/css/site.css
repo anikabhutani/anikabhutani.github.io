@@ -42,7 +42,7 @@ h3{font:600 clamp(28px,3vw,46px)/1.02 var(--display);letter-spacing:-.03em;text-
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--blue)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:16px;margin-top:24px}
-.facts dt,.how dt{color:var(--mute)}
+.facts dt{color:var(--mute)}
 article h3+p{margin-top:18px}
 article .links{margin-top:12px}
 .how{margin-top:16px}
@@ -50,8 +50,6 @@ article .links{margin-top:12px}
 .how summary::-webkit-details-marker{display:none}
 .how summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .how[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.how dl{display:grid;gap:2px;padding:4px 0 14px;font-size:16px;max-width:62ch}
-.how dd{margin-bottom:12px}
 .text-button{min-height:44px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 
 /* Navigation */
