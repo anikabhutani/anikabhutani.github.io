@@ -153,11 +153,6 @@
       <h3>Kinkade Theater</h3>
       <p>Sound varies by seat. We modeled the room as a 3D grid, then searched for where 20 diffusers should go to even it out.</p>
       <dl class="facts"><dt>Method</dt><dd>Wave simulation and evolutionary search</dd><dt>Result</dt><dd>The diffusers changed the field, but less evenly than we hoped</dd><dt>Team</dt><dd>Three people, 2025</dd></dl>
-      <details class="how"><summary>How it was built</summary><dl>
-        <dt>Problem</dt><dd>Reflections make some seats louder than others, and there are far too many panel layouts to try by hand.</dd>
-        <dt>Simulation</dt><dd>A finite-difference solver steps the wave equation through a 24 by 19 by 7 meter room on a 10 cm grid.</dd>
-        <dt>Search</dt><dd>SciPy's differential evolution moves the diffusers to lower the variation in pressure across the floor.</dd>
-      </dl></details>
       <p class="links"><a href="https://github.com/anikabhutani/acousticdiffusionmodeling">Code on GitHub</a></p>
     </div>
   </article>
@@ -167,12 +162,6 @@
       <h3>Lexia</h3>
       <p>A reading aid that notices where your eyes stall and helps with that word. I built the gaze calibration.</p>
       <dl class="facts"><dt>Event</dt><dd>Berkeley AI Hackathon, June 2026, team project</dd><dt>Built with</dt><dd>React, TypeScript, FastAPI, MediaPipe, Deepgram</dd></dl>
-      <details class="how"><summary>How it was built</summary><dl>
-        <dt>Problem</dt><dd>Webcam eye tracking is noisy, and it gets worse when the light changes or you move your head.</dd>
-        <dt>My part</dt><dd>A calibration step that maps noisy gaze points to stable regions of the screen.</dd>
-        <dt>Trade-off</dt><dd>Smoothing removes jitter but adds delay.</dd>
-        <dt>Status</dt><dd>A hackathon demo, with no measured results yet.</dd>
-      </dl></details>
       <p class="links"><a href="https://github.com/abirami07/lexia">Code on GitHub</a></p>
     </div>
     <div class="reader">
@@ -187,11 +176,6 @@
       <h3>Berkeley Dining, Decoded</h3>
       <p>What do four dining halls actually serve? A month of menus, charted for The Daily Californian.</p>
       <dl class="facts"><dt>Role</dt><dd>Interactive charts</dd><dt>Data</dt><dd>9,129 menu listings, Feb 10 to Mar 10, 2026</dd><dt>Built with</dt><dd>React, D3, Gatsby</dd></dl>
-      <details class="how"><summary>How it was built</summary><dl>
-        <dt>Problem</dt><dd>Menus change daily, so it's hard to see how the halls compare over time.</dd>
-        <dt>My part</dt><dd>I built charts for the story, including a scrolling view of each hall's menu and a search for individual dishes.</dd>
-        <dt>Structure</dt><dd>D3 charts, written as React components, read the collected menus inside a Gatsby article.</dd>
-      </dl></details>
       <p class="links"><a href="https://data.dailycal.org/article/2026-04-30-diningmenus">Read the story</a><a href="https://github.com/dailycal-projects/dailycalprojects">Code on GitHub</a></p>
     </div>
     <div>
@@ -219,12 +203,6 @@
       <h3>Smart Clinical</h3>
       <p>When a hospital runs short of oxygen and staff, who goes first? The app predicts each patient's risk, then recommends an allocation.</p>
       <dl class="facts"><dt>Award</dt><dd>2nd place, UC Berkeley Datathon for Social Good, Nov 2025</dd><dt>Data</dt><dd>More than 10,000 patient vitals records</dd><dt>Built with</dt><dd>FastAPI, Streamlit, scikit-learn, DoWhy</dd><dt>Team</dt><dd>Five people</dd></dl>
-      <details class="how"><summary>How it was built</summary><dl>
-        <dt>Problem</dt><dd>A risk score alone doesn't tell a short-staffed hospital what to do next.</dd>
-        <dt>My push</dt><dd>The team's first idea was a risk score. I argued for a tool that turns risk into an allocation of oxygen and staff.</dd>
-        <dt>Structure</dt><dd>A Random Forest scores patients behind a FastAPI service, and a Streamlit app shows the result.</dd>
-        <dt>Limits</dt><dd>A planning prototype, not a clinical tool.</dd>
-      </dl></details>
       <p class="links"><a href="https://github.com/anikabhutani/datathon2025">Code on GitHub</a></p>
     </div>
   </article>
@@ -246,11 +224,6 @@
         <details class="how"><summary>Show the numbers</summary><table><thead><tr><th scope="col">Chance</th><th scope="col">Kalshi</th><th scope="col">FanDuel</th><th scope="col">DraftKings</th><th scope="col">Pinnacle</th></tr></thead><tbody><tr><th scope="row">5–10%</th><td>$1.09</td><td>$1.25</td><td>$1.45</td><td>$1.59</td></tr><tr><th scope="row">10–15%</th><td>$0.93</td><td>$0.70</td><td>$0.63</td><td>$0.93</td></tr><tr><th scope="row">15–20%</th><td>$0.79</td><td>$0.55</td><td>$0.86</td><td>$1.11</td></tr><tr><th scope="row">20–25%</th><td>$0.71</td><td>$0.42</td><td>$0.57</td><td>$0.71</td></tr><tr><th scope="row">25–30%</th><td>$0.65</td><td>$0.47</td><td>$0.52</td><td>$0.41</td></tr><tr><th scope="row">30–35%</th><td>$0.59</td><td>$0.58</td><td>$0.63</td><td>$0.45</td></tr><tr><th scope="row">35–40%</th><td>$0.54</td><td>$0.53</td><td>$0.57</td><td>$0.32</td></tr><tr><th scope="row">40–45%</th><td>$0.49</td><td>$0.46</td><td>$0.48</td><td>$0.27</td></tr><tr><th scope="row">45–50%</th><td>$0.46</td><td>$0.39</td><td>$0.45</td><td>$0.29</td></tr><tr><th scope="row">50–55%</th><td>$0.41</td><td>$0.38</td><td>$0.38</td><td>$0.23</td></tr><tr><th scope="row">55–60%</th><td>$0.37</td><td>$0.35</td><td>$0.37</td><td>$0.26</td></tr><tr><th scope="row">60–65%</th><td>$0.33</td><td>$0.31</td><td>$0.31</td><td>$0.24</td></tr><tr><th scope="row">65–70%</th><td>$0.29</td><td>$0.32</td><td>$0.30</td><td>$0.21</td></tr><tr><th scope="row">70–75%</th><td>$0.25</td><td>$0.36</td><td>$0.36</td><td>$0.26</td></tr><tr><th scope="row">75–80%</th><td>$0.22</td><td>$0.38</td><td>$0.36</td><td>$0.21</td></tr><tr><th scope="row">80–85%</th><td>$0.18</td><td>$0.35</td><td>$0.29</td><td>$0.16</td></tr><tr><th scope="row">85–90%</th><td>$0.14</td><td>$0.34</td><td>$0.38</td><td>$0.24</td></tr><tr><th scope="row">90–95%</th><td>$0.12</td><td>$0.29</td><td>$0.28</td><td>$0.24</td></tr></tbody></table></details>
       </div>
     </figure>
-    <details class="how"><summary>How it was built</summary><dl>
-      <dt>Problem</dt><dd>Sportsbooks build their cut into the odds and Kalshi charges fees, so the prices can't be compared directly.</dd>
-      <dt>My part</dt><dd>I wrote the scope and timeline, and chose to report several baselines side by side. Measured only against its own price, Kalshi would always look free.</dd>
-      <dt>Independence</dt><dd>I added a clause to the contract: we report what the data shows, good or bad for Kalshi.</dd>
-    </dl></details>
     <p class="links"><a href="https://github.com/anikabhutani/kalshi">Code on GitHub</a></p>
   </article>
 
